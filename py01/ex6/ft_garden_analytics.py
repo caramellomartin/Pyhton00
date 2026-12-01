@@ -95,7 +95,7 @@ class Tree(Plant):
                  curr_age: int, trunk_diameter: float) -> None:
         super().__init__(name, height, curr_age)
         self._trunk_diameter: float = trunk_diameter
-        self._stats: "Tree._TreeStats" = self._TreeStats()
+        self._stats: Tree._TreeStats = self._TreeStats()
 
     def produce_shade(self) -> None:
         self._stats._shade_calls += 1

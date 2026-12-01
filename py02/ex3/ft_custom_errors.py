@@ -19,7 +19,7 @@ def test_custom_errors() -> None:
     print("=== Custom Garden Errors Demo ===")
     print("\nTesting PlantError...")
     try:
-        raise PlantError()
+        raise GardenError()
     except PlantError as e:
         print(f"Caught PlantError: {e}")
     print("\nTesting WaterError...")
