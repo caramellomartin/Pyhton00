@@ -25,10 +25,9 @@ def main() -> None:
     if missing_deps:
         print("\nWARNING: Missing reagents detected!")
         print("\nTo install reagents with pip, run:")
-        print("  pip install -r ex0/requirements.txt")
+        print("  cd ex0 && pip install -r requirements.txt")
         print("\nTo install reagents with Poetry, run:")
-        print("  poetry install")
-        print("  poetry run python loading.py")
+        print("  cd ex0 && poetry install && poetry run python loading.py")
         sys.exit(1)
 
     print("\npip vs Poetry:")

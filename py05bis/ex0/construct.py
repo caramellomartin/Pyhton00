@@ -11,7 +11,7 @@ def main() -> None:
     n_venv = os.path.basename(r_act)
     r_pckg = site.getsitepackages()
 
-    if (r_act == r_glob):
+    if r_act == r_glob:
         print("LABORATORY STATUS: You are working in the open")
         print(f"\nCurrent Python: {r_py}")
         print("Virtual Environment: None detected")
