@@ -12,7 +12,7 @@ def main() -> None:
         ("numpy", "Numerical computation"),
     ]
     missing_deps: bool = False
-    
+
     for pkg, role in reagents:
         try:
             mod = importlib.import_module(pkg)
