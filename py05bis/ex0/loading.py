@@ -1,28 +1,26 @@
 #!/usr/bin/env python3
 import sys
+import importlib
 
 
 def main() -> None:
     print("REAGENT STATUS: Loading reagents...")
     print("Checking dependencies:")
 
+    reagents: list[tuple[str, str]] = [
+        ("pandas", "Data manipulation"),
+        ("numpy", "Numerical computation"),
+    ]
     missing_deps: bool = False
-
-    try:
-        import pandas as pd  # type: ignore
-        pandas_version: str = pd.__version__
-        print(f"[OK] pandas ({pandas_version}) - Data manipulation ready")
-    except ImportError:
-        print("[MISSING] pandas - Data manipulation reagent not found")
-        missing_deps = True
-
-    try:
-        import numpy as np  # type: ignore
-        numpy_version: str = np.__version__
-        print(f"[OK] numpy ({numpy_version}) - Numerical computation ready")
-    except ImportError:
-        print("[MISSING] numpy - Numerical computation reagent not found")
-        missing_deps = True
+    
+    for pkg, role in reagents:
+        try:
+            mod = importlib.import_module(pkg)
+            version = str(getattr(mod, "__version__", "unknown"))
+            print(f"[OK] {pkg} ({version}) - {role} ready")
+        except ImportError:
+            print(f"[MISSING] {pkg} - {role} reagent not found")
+            missing_deps = True
 
     if missing_deps:
         print("\nWARNING: Missing reagents detected!")
@@ -30,7 +28,7 @@ def main() -> None:
         print("  pip install -r ex0/requirements.txt")
         print("\nTo install reagents with Poetry, run:")
         print("  poetry install")
-        print("  poetry run python ex0/loading.py")
+        print("  poetry run python loading.py")
         sys.exit(1)
 
     print("\npip vs Poetry:")

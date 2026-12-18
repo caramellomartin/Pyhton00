@@ -1,4 +1,5 @@
 [tool.poetry]
+package-mode = false
 name = "lab_env"
 version = "0.1.0"
 description = "Sealed laboratory"
